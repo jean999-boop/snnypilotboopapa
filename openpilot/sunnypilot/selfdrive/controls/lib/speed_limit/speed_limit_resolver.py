@@ -20,7 +20,10 @@ SpeedLimitSource = custom.LongitudinalPlanSP.SpeedLimit.Source
 
 ALL_SOURCES = tuple(SpeedLimitSource.schema.enumerants.values())
 
-
+# =========================================================================
+# SPEED LIMIT RESOLVER: Reads Quebec speed limits from Toyota RSA camera
+# and/or OpenStreetMap (OSM) data and applies your speed offset.
+# =========================================================================
 class SpeedLimitResolver:
   limit_solutions: dict[custom.LongitudinalPlanSP.SpeedLimit.Source, float]
   distance_solutions: dict[custom.LongitudinalPlanSP.SpeedLimit.Source, float]
