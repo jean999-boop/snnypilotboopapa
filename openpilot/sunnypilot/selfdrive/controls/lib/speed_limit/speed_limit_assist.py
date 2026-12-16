@@ -45,7 +45,10 @@ CRUISE_BUTTONS_PLUS = (ButtonType.accelCruise, ButtonType.resumeCruise)
 CRUISE_BUTTONS_MINUS = (ButtonType.decelCruise, ButtonType.setCruise)
 CRUISE_BUTTON_CONFIRM_HOLD = 0.5  # secs.
 
-
+# =========================================================================
+# SPEED LIMIT ASSIST: Automatically sets cruise control speed to match
+# posted Quebec speed limits (or prompts +/- steering confirmation in slow zones).
+# =========================================================================
 class SpeedLimitAssist:
   _speed_limit_final_last: float
   _distance: float
