@@ -180,7 +180,12 @@ class SpeedLimitRenderer(Widget, SpeedLimitAlertRenderer):
   def _draw_text_centered(font, text, size, pos_center, color):
     sz = measure_text_cached(font, text, size)
     rl.draw_text_ex(font, text, rl.Vector2(pos_center.x - sz.x / 2, pos_center.y - sz.y / 2), size, 0, color)
-
+    
+  # =========================================================================
+  # SCREEN DISPLAY: Draws the Canadian/Quebec "MAXIMUM" speed limit sign
+  # on the comma 4 screen whenever Metric is enabled and Speed Limit Control
+  # is turned ON in sunnylink (uses OpenStreetMap / car RSA data).
+  # ========================================================================
   def _render(self, rect: rl.Rectangle):
     width = UI_CONFIG.set_speed_width_metric if ui_state.is_metric else UI_CONFIG.set_speed_width_imperial
     x = rect.x + 60 + width + 30 - 6
@@ -326,3 +331,6 @@ class SpeedLimitRenderer(Widget, SpeedLimitAlertRenderer):
       return f"{int(round(d_ft / 50) * 50)} ft"
 
     return f"{int(round(d_ft / 100) * 100)} ft"
+# =========================================================================
+# END OF SCREEN DISPLAY: Quebec "MAXIMUM" Speed Limit Sign Rendering
+# =========================================================================
