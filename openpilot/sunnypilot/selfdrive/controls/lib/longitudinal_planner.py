@@ -80,40 +80,29 @@ class LongitudinalPlannerSP:
     plan_sp_send.valid = sm.all_checks(service_list=['carState', 'controlsState'])
     longitudinalPlanSP = plan_sp_send.longitudinalPlanSP
     longitudinalPlanSP.longitudinalPlanSource = self.source
-    
-    # Custom stop sign & traffic light hold logic
-    
-    if self.is_e2e(sm) and sm.updated['modelV2']:
-  
-     
-      
-      if self.output_v_target < 1.0:
-        self.output_v_target = 0.0
+   
+    plan_sp_send.valid = sm.all_checks(service_list=['carState', 'controlsState'])
+    longitudinalPlanSP = plan_sp_send.longitudinalPlanSP
+    longitudinalPlanSP.longitudinalPlanSource = self.source
 
+    # Stop signs and red lights are handled automatically by Dynamic Experimental Control (DEC)
+    # and Experimental Mode via modelV2 when enabled in sunnylink.
+    
     longitudinalPlanSP.vTarget = float(self.output_v_target)
     longitudinalPlanSP.aTarget = float(self.output_a_target)
     longitudinalPlanSP.events = self.events_sp.to_msg()
-    
+
     # Dynamic Experimental Control
     dec = longitudinalPlanSP.dec
     dec.state = DecState.blended if self.dec.mode() == 'blended' else DecState.acc
     dec.enabled = self.dec.enabled()
-    dec.active = self.dec.active()
+    dec.active = self.dec.active() 
 
     # Smart Cruise Control
     smartCruiseControl = longitudinalPlanSP.smartCruiseControl
     # Vision Control
     sccVision = smartCruiseControl.vision
-    
-   
-   
-
-    
-
-
-  
-    
-   
+     
   
     sccVision.state = self.scc.vision.state
     sccVision.vTarget = float(self.scc.vision.output_v_target)
