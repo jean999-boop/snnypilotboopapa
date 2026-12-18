@@ -77,12 +77,7 @@ class LongitudinalPlanner(LongitudinalPlannerSP):
 
   def update(self, sm):
     LongitudinalPlannerSP.update(self, sm)
-    # Custom Stop Sign and Traffic Light Hold Logic
-    STOP_HOLD_THRESHOLD_MS = 0.2  # Speed threshold (~0.7 km/h) to consider fully stopped
-    if getattr(self, 'stop_sign_detected', False) or getattr(self, 'traffic_light_state', '') == 'RED':
-      if getattr(self, 'v_desired', 0.0) < STOP_HOLD_THRESHOLD_MS:
-        v_target = 0.0
-        self.a_desired = min(getattr(self, 'a_desired', 0.0), -0.5)  # Apply gentle hold braking pressure
+   
     
             
                  
