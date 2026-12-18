@@ -192,3 +192,7 @@ class SpeedLimitResolver:
     self.update_speed_limit_states()
 
     self.frame += 1
+
+# =========================================================================
+# END OF SPEED LIMIT RESOLVER: Quebec Map Speed Limit & Early Slowdown
+# =========================================================================
