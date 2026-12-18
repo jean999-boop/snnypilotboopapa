@@ -178,3 +178,25 @@ class HudRenderer(Widget):
     unit_text_size = measure_text_cached(self._font_medium, unit_text, FONT_SIZES.speed_unit)
     unit_pos = rl.Vector2(rect.x + rect.width / 2 - unit_text_size.x / 2, 290 - unit_text_size.y / 2)
     rl.draw_text_ex(self._font_medium, unit_text, unit_pos, FONT_SIZES.speed_unit, 0, COLORS.WHITE_TRANSLUCENT)
+
+    # --- My CUSTOM BRAND DISPLAY (PARK ONLY) ---
+    try:
+      sm_hud = ui_state.sm
+      if sm_hud and sm_hud.valid.get('carState', False):
+        car_state = sm_hud['carState']
+        gear = getattr(car_state, 'gearShifter', '')
+        gear_str = str(gear).lower()
+
+        # Catching both 'park' and 'p' covers standard openpilot capnp enum variants
+        if gear_str == 'park' or gear_str == 'p':
+          # Adjusted horizontal offset so larger 44pt text stays cleanly inside the screen
+          text_x = rect.x + rect.width - 430
+          text_y = 160
+
+          # Render larger text in warm sun-yellow
+          rl.draw_text_ex(self._font_bold, "sunnypilotboop",
+                          rl.Vector2(text_x, text_y),
+                          44, 0, rl.Color(255, 215, 0, 235))
+    except Exception:
+      pass
+    # --------------------------------------------
