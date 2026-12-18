@@ -416,3 +416,7 @@ class SpeedLimitAssist:
     self.output_a_target = self.get_a_target_from_control()
 
     self.frame += 1
+
+# =========================================================================
+# END OF SPEED LIMIT ASSIST: Automatic Cruise Speed Adjustment
+# =========================================================================
